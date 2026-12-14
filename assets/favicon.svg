@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Abiola Chat favicon</title>
+  <desc id="desc">A white geometric letter A on a pink rounded square.</desc>
+  <defs>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e45a86"/>
+      <stop offset="1" stop-color="#c83264"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="488" height="488" rx="116" fill="url(#pink)"/>
+  <path d="M256 82 92 430h78l31-75h110l31 75h78L256 82Zm0 107 35 113h-70l35-113Z" fill="#fff"/>
+  <path d="M201 385h110" fill="none" stroke="#fbd9e2" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+</svg>
