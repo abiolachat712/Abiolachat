@@ -241,7 +241,7 @@ footer a{margin-left:1.2rem;text-decoration:none;opacity:.85}footer a:hover{opac
 <label>Email<input name="email" type="email" required autocomplete="email"></label>
 <label>Tell me about your project<textarea name="msg" required></textarea></label>
 <button class="btn" type="submit">Send message →</button>
-<p class="status" id="status" role="status">This form is being set up, so messages can’t be sent just yet. Please check back soon.</p>
+<p class="status" id="status" role="status"></p>
 </form></div></section>
 </main>
 
@@ -277,7 +277,7 @@ var themeToggle=document.getElementById("themeToggle");
 function setTheme(dark){document.documentElement.setAttribute("data-theme",dark?"dark":"light");themeToggle.setAttribute("aria-pressed",dark?"true":"false");themeToggle.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");themeToggle.querySelector(".theme-icon").textContent=dark?"☀":"☾";themeToggle.querySelector(".theme-label").textContent=dark?"Light mode":"Dark mode"}
 setTheme(false);
 themeToggle.addEventListener("click",function(){setTheme(document.documentElement.dataset.theme!=="dark")});
-document.getElementById("form").addEventListener("submit",function(e){e.preventDefault();var f=e.target,s=document.getElementById("status"),submit=f.querySelector("button[type=submit]");if(!f.name.value.trim()||!f.email.validity.valid||!f.msg.value.trim()){s.textContent="Please fill in your name, a valid email and a message.";return}if(!FORM_ENDPOINT){s.textContent="This form is being set up, so messages can’t be sent just yet. Please check back soon.";return}s.textContent="Sending…";submit.disabled=true;f.setAttribute("aria-busy","true");var done=function(){submit.disabled=false;f.removeAttribute("aria-busy")};var fail=function(){s.textContent="Something went wrong. Please try again later.";done()};fetch(FORM_ENDPOINT,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)}).then(function(r){if(r.ok){f.reset();s.textContent="Thank you! Your message has been sent.";done()}else{fail()}}).catch(fail)});
+ document.getElementById("form").addEventListener("submit",function(e){e.preventDefault();var f=e.target,s=document.getElementById("status"),submit=f.querySelector("button[type=submit]");if(!f.name.value.trim()||!f.email.validity.valid||!f.msg.value.trim()){s.textContent="Please fill in your name, a valid email and a message.";return}if(!FORM_ENDPOINT){s.textContent="The form is unavailable right now. Please try again later.";return}s.textContent="Sending…";submit.disabled=true;f.setAttribute("aria-busy","true");var done=function(){submit.disabled=false;f.removeAttribute("aria-busy")};var fail=function(){s.textContent="Something went wrong. Please try again later.";done()};fetch(FORM_ENDPOINT,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)}).then(function(r){if(r.ok){f.reset();s.textContent="Thank you! Your message has been sent.";done()}else{fail()}}).catch(fail)});
 var io=("IntersectionObserver"in window)?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12}):null;document.querySelectorAll(".reveal").forEach(function(el){io?io.observe(el):el.classList.add("in")});
 </script>
 </body>
