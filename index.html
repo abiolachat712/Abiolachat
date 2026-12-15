@@ -103,7 +103,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .contact ul{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:.8rem}
 form{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:2rem;display:grid;gap:1rem}
 label{display:grid;gap:.35rem;font-size:.88rem;font-weight:700}
-input,textarea{font:inherit;font-weight:400;padding:.8rem 1rem;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--text)}
+input,textarea,select{font:inherit;font-weight:400;padding:.8rem 1rem;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--text)}
 textarea{min-height:130px;resize:vertical}
 .status{font-size:.88rem;color:var(--muted);margin:0}
 /* footer */
@@ -239,6 +239,7 @@ footer a{margin-left:1.2rem;text-decoration:none;opacity:.85}footer a:hover{opac
 <form id="form" class="reveal" action="https://formspree.io/f/xgayyajk" method="POST" novalidate>
 <label>Name<input name="name" required autocomplete="name"></label>
 <label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>What do you need help with?<select name="service" required><option value="" selected disabled>Select a service</option><option value="Web development">Web development</option><option value="Web design">Web design</option><option value="Website redesign">Website redesign</option><option value="E-commerce website">E-commerce website</option><option value="Other">Other</option></select></label>
 <label>Tell me about your project<textarea name="msg" required></textarea></label>
 <button class="btn" type="submit">Send message →</button>
 <p class="status" id="status" role="status"></p>
@@ -279,7 +280,7 @@ setTheme(false);
 themeToggle.addEventListener("click",function(){setTheme(document.documentElement.dataset.theme!=="dark")});
 var helloPill=document.getElementById("helloPill"),helloType=document.getElementById("helloType"),helloText="Hello, I’m Abiola";
 if(helloPill&&helloType&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){helloType.textContent="";helloPill.classList.add("typing");var helloIndex=0;function typeHello(){if(helloIndex<helloText.length){helloType.textContent+=helloText.charAt(helloIndex++);setTimeout(typeHello,72)}else{helloPill.classList.remove("typing")}}setTimeout(typeHello,250)}
- document.getElementById("form").addEventListener("submit",function(e){e.preventDefault();var f=e.target,s=document.getElementById("status"),submit=f.querySelector("button[type=submit]");if(!f.name.value.trim()||!f.email.validity.valid||!f.msg.value.trim()){s.textContent="Please fill in your name, a valid email and a message.";return}if(!FORM_ENDPOINT){s.textContent="The form is unavailable right now. Please try again later.";return}s.textContent="Sending…";submit.disabled=true;f.setAttribute("aria-busy","true");var done=function(){submit.disabled=false;f.removeAttribute("aria-busy")};var fail=function(){s.textContent="Something went wrong. Please try again later.";done()};fetch(FORM_ENDPOINT,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)}).then(function(r){if(r.ok){f.reset();s.textContent="Thank you! Your message has been sent.";done()}else{fail()}}).catch(fail)});
+ document.getElementById("form").addEventListener("submit",function(e){e.preventDefault();var f=e.target,s=document.getElementById("status"),submit=f.querySelector("button[type=submit]");if(!f.name.value.trim()||!f.email.validity.valid||!f.service.value||!f.msg.value.trim()){s.textContent="Please fill in your name, email, service and message.";return}if(!FORM_ENDPOINT){s.textContent="The form is unavailable right now. Please try again later.";return}s.textContent="Sending…";submit.disabled=true;f.setAttribute("aria-busy","true");var done=function(){submit.disabled=false;f.removeAttribute("aria-busy")};var fail=function(){s.textContent="Something went wrong. Please try again later.";done()};fetch(FORM_ENDPOINT,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)}).then(function(r){if(r.ok){f.reset();s.textContent="Thank you! Your message has been sent.";done()}else{fail()}}).catch(fail)});
 var io=("IntersectionObserver"in window)?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12}):null;document.querySelectorAll(".reveal").forEach(function(el){io?io.observe(el):el.classList.add("in")});
 </script>
 </body>
