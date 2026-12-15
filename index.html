@@ -42,7 +42,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 /* hero */
 .hero{position:relative;padding:3rem 0 4rem;background:radial-gradient(900px 500px at 85% 20%,var(--blush),transparent 70%)}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center}
-.pill{display:inline-block;background:var(--card);border:1px solid var(--line);padding:.35rem .9rem;border-radius:99px;font-size:.85rem;margin-bottom:1.2rem}
+.pill{display:inline-block;background:var(--card);border:1px solid var(--line);padding:.35rem .9rem;border-radius:99px;font-size:.85rem;margin-bottom:1.2rem}.pill.typing #helloType::after{content:"";display:inline-block;width:1px;height:1em;margin-left:.12em;vertical-align:-.15em;background:currentColor;animation:blink .8s steps(1,end) infinite}@keyframes blink{50%{opacity:0}}
 .hero p.lead{font-size:1.1rem;color:var(--muted);max-width:30em}.theme-toggle{position:absolute;right:max(1rem,calc((100vw - 1120px)/2));bottom:1.15rem;display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .8rem;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--text);font:700 .78rem "DM Sans",sans-serif;cursor:pointer;box-shadow:0 8px 20px -16px var(--plum)}.theme-toggle:hover{transform:translateY(-2px);border-color:var(--rose);color:var(--rose);box-shadow:0 10px 24px -14px var(--rose)}.theme-toggle .theme-icon{font-size:1rem;line-height:1;color:var(--rose)}
 .tag{font-family:Fraunces,serif;font-style:italic;color:var(--rose);font-size:1.15rem;margin:1.2rem 0 1.6rem}
 .cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.8rem}
@@ -146,7 +146,7 @@ footer a{margin-left:1.2rem;text-decoration:none;opacity:.85}footer a:hover{opac
 <main id="homeView">
 <section class="hero" id="home"><div class="wrap">
 <div>
-<span class="pill">♡ Hello, I’m Abiola</span>
+<span class="pill" id="helloPill" aria-label="Hello, I’m Abiola"><span aria-hidden="true">♡ </span><span id="helloType" aria-hidden="true">Hello, I’m Abiola</span></span>
 <h1>Web Developer &amp; <em>Web Designer.</em></h1>
 <p class="lead">I design and build websites that feel considered and work beautifully, from the first sketch to the final launch.</p>
 <p class="tag">Thoughtful design. Functional websites. Beautiful digital experiences.</p>
@@ -277,6 +277,8 @@ var themeToggle=document.getElementById("themeToggle");
 function setTheme(dark){document.documentElement.setAttribute("data-theme",dark?"dark":"light");themeToggle.setAttribute("aria-pressed",dark?"true":"false");themeToggle.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");themeToggle.querySelector(".theme-icon").textContent=dark?"☀":"☾";themeToggle.querySelector(".theme-label").textContent=dark?"Light mode":"Dark mode"}
 setTheme(false);
 themeToggle.addEventListener("click",function(){setTheme(document.documentElement.dataset.theme!=="dark")});
+var helloPill=document.getElementById("helloPill"),helloType=document.getElementById("helloType"),helloText="Hello, I’m Abiola";
+if(helloPill&&helloType&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){helloType.textContent="";helloPill.classList.add("typing");var helloIndex=0;function typeHello(){if(helloIndex<helloText.length){helloType.textContent+=helloText.charAt(helloIndex++);setTimeout(typeHello,72)}else{helloPill.classList.remove("typing")}}setTimeout(typeHello,250)}
  document.getElementById("form").addEventListener("submit",function(e){e.preventDefault();var f=e.target,s=document.getElementById("status"),submit=f.querySelector("button[type=submit]");if(!f.name.value.trim()||!f.email.validity.valid||!f.msg.value.trim()){s.textContent="Please fill in your name, a valid email and a message.";return}if(!FORM_ENDPOINT){s.textContent="The form is unavailable right now. Please try again later.";return}s.textContent="Sending…";submit.disabled=true;f.setAttribute("aria-busy","true");var done=function(){submit.disabled=false;f.removeAttribute("aria-busy")};var fail=function(){s.textContent="Something went wrong. Please try again later.";done()};fetch(FORM_ENDPOINT,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)}).then(function(r){if(r.ok){f.reset();s.textContent="Thank you! Your message has been sent.";done()}else{fail()}}).catch(fail)});
 var io=("IntersectionObserver"in window)?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12}):null;document.querySelectorAll(".reveal").forEach(function(el){io?io.observe(el):el.classList.add("in")});
 </script>
